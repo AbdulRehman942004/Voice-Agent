@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --border: rgba(15, 23, 42, 0.09);
+  --muted: rgba(15, 23, 42, 0.44);
+  --brand: #10b981;
+  --brand-dark: #059669;
+  --brand-light: #34d399;
+}
+
+.dark {
+  --background: #080e0b;
+  --foreground: #ecfdf5;
+  --surface: #0f1814;
+  --surface-2: #0a110d;
+  --border: rgba(236, 253, 245, 0.08);
+  --muted: rgba(236, 253, 245, 0.44);
+  --brand: #10b981;
+  --brand-dark: #059669;
+  --brand-light: #34d399;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-light: var(--brand-light);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  color: var(--foreground);
+  background-color: var(--background);
+}
+
+/* ---------- helpers ---------- */
+.brand-gradient {
+  background-image: linear-gradient(135deg, var(--brand-light), var(--brand-dark));
+}
+.brand-text {
+  background-image: linear-gradient(120deg, var(--brand-light), var(--brand-dark));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.glass {
+  background-color: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: blur(16px) saturate(160%);
+}
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 8px 24px -12px rgba(0, 0, 0, 0.10);
+}
+
+/* ---------- animations ---------- */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+.animate-fade-up { animation: fade-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0    color-mix(in srgb, var(--brand) 60%, transparent); }
+  70%  { box-shadow: 0 0 0 12px color-mix(in srgb, var(--brand) 0%,  transparent); }
+  100% { box-shadow: 0 0 0 0    color-mix(in srgb, var(--brand) 0%,  transparent); }
+}
+.animate-pulse-ring { animation: pulse-ring 1.8s ease-out infinite; }
+
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(6%, -4%) scale(1.06); }
+}
+.animate-blob { animation: blob 9s ease-in-out infinite; }
+
+/* Orb life animations — applied to the wrapper div around VoiceOrb */
+
+/* Gentle hover: listening / idle */
+@keyframes orb-float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-9px); }
+}
+.orb-float { animation: orb-float 3.2s ease-in-out infinite; }
+
+/* Weighted bounce: speaking — goes up fast, drops with squash */
+@keyframes orb-speaking {
+  0%   { transform: translateY(0px)  scale(1,    1);    }
+  18%  { transform: translateY(-9px) scale(1.04, 0.96); }
+  36%  { transform: translateY(1px)  scale(0.96, 1.04); }
+  52%  { transform: translateY(-5px) scale(1.03, 0.97); }
+  68%  { transform: translateY(2px)  scale(0.97, 1.03); }
+  84%  { transform: translateY(-2px) scale(1.01, 0.99); }
+  100% { transform: translateY(0px)  scale(1,    1);    }
+}
+.orb-speaking { animation: orb-speaking 0.52s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite; }
+
+/* Slow deep breath: thinking */
+@keyframes orb-breathe {
+  0%, 100% { transform: scale(1)    translateY(0px); }
+  50%       { transform: scale(1.05) translateY(-4px); }
+}
+.orb-breathe { animation: orb-breathe 2.8s ease-in-out infinite; }
+
+/* Very subtle: disconnected / muted */
+@keyframes orb-idle {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-3px); }
+}
+.orb-idle { animation: orb-idle 5s ease-in-out infinite; }
+
+/* ---------- scrollbar ---------- */
+* { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+*::-webkit-scrollbar { width: 5px; height: 5px; }
+*::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+
+/* LiveKit visualizer → brand green */
+[data-lk-theme] {
+  --lk-fg: var(--brand);
+  --lk-accent-bg: var(--brand);
+}

@@ -1,0 +1,27 @@
+# Local Postgres for Mani — Grocery Delivery Voice Agent
+# Brings up a single Postgres 16 instance. SQL files in ./db/init are
+# auto-run on first boot (schema, then seed), so the DB is ready immediately
+# for both the Python agent and the Next.js frontend.
+#
+#   docker compose up -d      # start (first run creates + seeds the DB)
+#   docker compose down       # stop (keeps data in ./pgdata)
+#   docker compose down -v && rm -rf pgdata   # nuke + reseed from scratch
+services:
+  db:
+    image: postgres:16
+    container_name: mani_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mani
+      POSTGRES_PASSWORD: mani
+      POSTGRES_DB: mani_grocery
+    ports:
+      - "5433:5432"   # host 5433 -> container 5432 (5432 is taken by host Postgres)
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mani -d mani_grocery"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
